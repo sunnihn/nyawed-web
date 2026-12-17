@@ -1,0 +1,930 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>NYAWED | Undangan Pernikahan Digital Elegan</title>
+<meta name="description" content="NYAWED by Nyonya Wedding — undangan pernikahan digital premium dengan amplop QRIS, QR check-in, guestbook, dan pemesanan mudah via WhatsApp.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Montserrat:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --cream:#FDF8F3; --peach:#E8C396; --green:#557A46; --dark:#3C5631; --gold:#C5A880; --white:#fff;
+  --ink:#2f4326; --muted:#5f7355; --radius:24px; --radius-sm:14px;
+  --shadow:0 10px 40px -12px rgba(60,86,49,.22); --shadow-sm:0 4px 16px -6px rgba(60,86,49,.15);
+}
+*,*::before,*::after{box-sizing:border-box}
+html{overflow-x:clip;scroll-behavior:smooth;scroll-padding-top:84px;-webkit-text-size-adjust:100%}
+body{margin:0;font-family:'Montserrat',sans-serif;background:var(--cream);color:var(--ink);line-height:1.65;overflow-x:hidden;-webkit-font-smoothing:antialiased}
+img,svg{max-width:100%}
+a{color:inherit;text-decoration:none}
+h1,h2,h3,h4,p,ul{margin:0}
+ul{padding:0;list-style:none}
+button{font:inherit;cursor:pointer}
+.script{font-family:'Great Vibes',cursive;font-weight:400}
+.wrap{max-width:1160px;margin:0 auto;padding:0 20px}
+section{padding:88px 0;position:relative}
+.eyebrow{display:block;font-size:12px;font-weight:600;letter-spacing:.22em;text-transform:uppercase;color:var(--green);margin-bottom:10px}
+.sec-head{text-align:center;max-width:680px;margin:0 auto 56px}
+.sec-head h2{font-size:clamp(30px,4.5vw,44px);line-height:1.2;color:var(--dark);font-weight:600}
+.sec-head h2.script{font-size:clamp(44px,6vw,64px);font-weight:400}
+.sec-head p{color:var(--muted);margin-top:14px;font-weight:300}
+.rule{width:72px;height:3px;background:var(--gold);border-radius:3px;margin:16px auto 0}
+:focus-visible{outline:3px solid var(--gold);outline-offset:3px;border-radius:8px}
+
+/* buttons */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:48px;padding:12px 28px;border-radius:999px;border:1.5px solid transparent;font-size:14px;font-weight:600;transition:.25s;text-align:center}
+.btn-primary{background:var(--dark);color:#fff;box-shadow:var(--shadow-sm)}
+.btn-primary:hover{background:var(--green);transform:translateY(-2px);box-shadow:var(--shadow)}
+.btn-ghost{background:#fff;color:var(--dark);border-color:var(--peach)}
+.btn-ghost:hover{background:rgba(232,195,150,.18);transform:translateY(-2px)}
+.btn-peach{background:var(--peach);color:var(--dark)}
+.btn-peach:hover{background:#fff;transform:translateY(-2px)}
+.btn-wa{background:#25D366;color:#fff}
+.btn-wa:hover{background:#1ebe5a;transform:translateY(-2px)}
+.btn-block{width:100%}
+.btn svg{width:18px;height:18px;flex:none}
+
+/* nav */
+#nav{position:fixed;inset:0 0 auto 0;z-index:50;background:rgba(253,248,243,.72);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-bottom:1px solid rgba(197,168,128,.25);transition:.3s}
+#nav.scrolled{background:rgba(255,255,255,.92);box-shadow:0 6px 24px -10px rgba(60,86,49,.2)}
+.nav-in{display:flex;align-items:center;justify-content:space-between;height:72px}
+.logo{font-family:'Great Vibes',cursive;font-size:38px;color:var(--dark);line-height:1}
+.nav-links{display:flex;align-items:center;gap:28px}
+.nav-links a:not(.btn){font-size:13px;font-weight:500;color:var(--dark);position:relative;padding:6px 0}
+.nav-links a:not(.btn)::after{content:"";position:absolute;left:0;bottom:0;height:2px;width:0;background:var(--gold);transition:.25s}
+.nav-links a:not(.btn):hover::after,.nav-links a.active::after{width:100%}
+.nav-links .btn{min-height:42px;padding:8px 22px;font-size:13px}
+#menu-btn{display:none;width:48px;height:48px;border:0;background:transparent;color:var(--dark);border-radius:12px}
+#menu-btn svg{width:26px;height:26px}
+#mobile-menu{display:none;background:rgba(255,255,255,.97);border-top:1px solid rgba(197,168,128,.25);padding:12px 20px 22px}
+#mobile-menu.open{display:block}
+#mobile-menu a:not(.btn){display:block;padding:14px 8px;font-weight:500;border-bottom:1px solid rgba(197,168,128,.18)}
+#mobile-menu .btn{margin-top:16px;width:100%}
+
+/* hero */
+#beranda{padding:150px 0 90px;background:radial-gradient(circle at 12% 18%,rgba(232,195,150,.35),transparent 42%),radial-gradient(circle at 90% 8%,rgba(197,168,128,.28),transparent 40%),var(--cream);overflow:hidden}
+.hero-grid{display:grid;grid-template-columns:1.05fr .95fr;gap:56px;align-items:center}
+.brandline{display:inline-flex;align-items:center;gap:10px;font-size:12px;font-weight:600;letter-spacing:.2em;text-transform:uppercase;color:var(--green)}
+.brandline::before{content:"";width:34px;height:1.5px;background:var(--gold)}
+.hero h1{font-size:clamp(34px,5vw,56px);line-height:1.15;font-weight:600;color:var(--dark);margin:16px 0 18px}
+.hero h1 em{font-family:'Great Vibes',cursive;font-style:normal;font-weight:400;font-size:1.25em;color:var(--green)}
+.hero p.lead{font-size:17px;color:var(--muted);font-weight:300;max-width:520px}
+.cta-row{display:flex;flex-wrap:wrap;gap:14px;margin-top:32px}
+.trust{display:flex;flex-wrap:wrap;gap:22px;margin-top:34px;font-size:13px;color:var(--muted)}
+.trust span{display:inline-flex;align-items:center;gap:8px}
+.trust svg{width:18px;height:18px;color:var(--green)}
+.hero-card{position:relative;border-radius:36px;padding:14px;background:rgba(255,255,255,.6);border:1px solid rgba(255,255,255,.8);box-shadow:var(--shadow);backdrop-filter:blur(8px)}
+.hero-art{border-radius:26px;min-height:460px;background:linear-gradient(160deg,#fff 0%,#f6e6d0 55%,var(--peach) 100%);display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;position:relative;overflow:hidden;padding:30px}
+.hero-art::before,.hero-art::after{content:"";position:absolute;border-radius:50%;border:1px solid var(--gold);opacity:.35}
+.hero-art::before{width:260px;height:260px;top:-70px;left:-70px}
+.hero-art::after{width:380px;height:380px;bottom:-140px;right:-120px;border-color:var(--green)}
+.hero-art .small{font-size:11px;letter-spacing:.32em;text-transform:uppercase;color:var(--green);font-weight:600;position:relative}
+.hero-art .names{font-size:clamp(54px,8vw,76px);color:var(--dark);line-height:1.1;margin:10px 0;position:relative}
+.hero-art .date{border-block:1px solid rgba(60,86,49,.25);padding:8px 30px;font-weight:300;letter-spacing:.2em;position:relative}
+.leaf{position:absolute;width:140px;opacity:.9;pointer-events:none}
+.leaf.tl{top:-14px;left:-14px;transform:rotate(8deg)}
+.leaf.br{bottom:-14px;right:-14px;transform:rotate(-172deg)}
+.chip{position:absolute;background:#fff;border-radius:16px;padding:10px 16px;font-size:12px;font-weight:600;box-shadow:var(--shadow-sm);display:flex;align-items:center;gap:8px;color:var(--dark);animation:float 5s ease-in-out infinite}
+.chip.a{left:-18px;bottom:70px}
+.chip.b{right:-12px;top:60px;animation-delay:1.5s}
+@keyframes float{50%{transform:translateY(-9px)}}
+
+/* problem */
+#solusi{background:#fff}
+.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:24px}
+.card{background:var(--cream);border-radius:var(--radius);padding:32px 28px;border:1px solid rgba(197,168,128,.25);transition:.3s}
+.card:hover{transform:translateY(-6px);box-shadow:var(--shadow)}
+.ic{width:56px;height:56px;border-radius:16px;display:grid;place-items:center;margin-bottom:20px;background:rgba(232,195,150,.35);color:var(--dark);transition:.3s}
+.ic svg{width:28px;height:28px}
+.card:hover .ic{background:var(--peach)}
+.card.problem .ic{background:#fbe9e4;color:#b9604d}
+.card h3{font-size:18px;font-weight:600;color:var(--dark);margin-bottom:8px}
+.card p{font-size:14px;color:var(--muted);font-weight:300}
+.solution-banner{margin-top:40px;background:linear-gradient(135deg,var(--dark),var(--green));color:#fff;border-radius:var(--radius);padding:36px 32px;display:flex;gap:28px;align-items:center;justify-content:space-between;flex-wrap:wrap}
+.solution-banner h3{font-size:clamp(22px,3vw,28px);font-weight:600;max-width:640px;line-height:1.35}
+.solution-banner h3 span{color:var(--peach)}
+
+/* features */
+#fitur{background:var(--cream)}
+.feat-note{margin-top:28px;text-align:center;font-size:13px;color:var(--muted)}
+
+/* demo */
+#demo{background:linear-gradient(180deg,#fff,var(--cream))}
+.demo-grid{display:grid;grid-template-columns:1fr 1fr;gap:64px;align-items:center}
+.demo-list{margin:24px 0 32px;display:grid;gap:12px}
+.demo-list li{display:flex;gap:12px;align-items:flex-start;font-size:15px;color:var(--muted)}
+.demo-list svg{width:20px;height:20px;color:var(--green);flex:none;margin-top:3px}
+.phone{width:292px;margin:0 auto;border-radius:44px;padding:11px;background:#1f2a1a;box-shadow:0 30px 60px -20px rgba(31,42,26,.5);position:relative;transform:rotate(2deg);transition:.4s}
+.phone:hover{transform:rotate(0) translateY(-6px)}
+.phone::before{content:"";position:absolute;top:18px;left:50%;width:78px;height:20px;background:#1f2a1a;border-radius:20px;transform:translateX(-50%);z-index:2}
+.screen{border-radius:34px;height:560px;overflow:hidden;position:relative;background:#fff;display:flex;align-items:center;justify-content:center;text-align:center;padding:22px;background-image:radial-gradient(circle at 0 0,rgba(60,86,49,.16),transparent 55%),radial-gradient(circle at 100% 100%,rgba(60,86,49,.16),transparent 55%)}
+.screen .panel{background:rgba(255,255,255,.9);border:1px solid rgba(85,122,70,.2);border-radius:26px;padding:28px 18px;width:100%;box-shadow:0 10px 30px -12px rgba(85,122,70,.25)}
+.screen .t1{font-size:9px;letter-spacing:.3em;text-transform:uppercase;color:var(--green);font-weight:600}
+.screen .t2{font-size:44px;color:var(--dark);line-height:1.15;margin:8px 0}
+.screen .t3{font-size:10px;border-block:1px solid rgba(232,195,150,.7);display:inline-block;padding:5px 14px;color:#667}
+.screen .t4{font-size:9px;text-transform:uppercase;color:#889;margin-top:18px}
+.screen .t5{font-weight:600;color:var(--green);font-size:14px;margin-bottom:16px}
+.screen .fake{background:var(--green);color:#fff;border-radius:999px;font-size:11px;font-weight:600;padding:11px;display:block}
+.screen .leafs{position:absolute;width:110px;top:-8px;left:-8px;transform:rotate(12deg)}
+
+/* pricing */
+#harga{background:var(--cream)}
+.price-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:26px;max-width:1040px;margin:0 auto;align-items:stretch}
+.plan{background:#fff;border-radius:28px;padding:36px 30px;border:1px solid rgba(197,168,128,.3);display:flex;flex-direction:column;position:relative;transition:.3s}
+.plan:hover{box-shadow:var(--shadow);transform:translateY(-4px)}
+.plan h3{font-size:20px;font-weight:600;color:var(--dark)}
+.plan .desc{font-size:13.5px;color:var(--muted);font-weight:300;margin:6px 0 20px;min-height:44px}
+.plan .price{font-size:38px;font-weight:700;color:var(--dark);line-height:1.1;margin-bottom:22px}
+.plan .price.small{font-size:28px}
+.plan ul{display:grid;gap:12px;margin-bottom:30px;flex:1;font-size:14px;color:var(--muted)}
+.plan li{display:flex;gap:10px;align-items:flex-start}
+.plan li svg{width:18px;height:18px;color:var(--green);flex:none;margin-top:3px}
+.plan.pro{background:linear-gradient(170deg,var(--dark),#2f4626);color:#fff;transform:translateY(-14px);box-shadow:var(--shadow);border-color:rgba(197,168,128,.5)}
+.plan.pro:hover{transform:translateY(-18px)}
+.plan.pro h3{font-family:'Great Vibes',cursive;font-weight:400;font-size:36px;color:#fff;line-height:1.1}
+.plan.pro .desc,.plan.pro ul{color:#d6e0d1}
+.plan.pro .price{color:var(--peach)}
+.plan.pro li svg{color:var(--peach)}
+.badge{position:absolute;top:0;right:26px;transform:translateY(-50%);background:var(--gold);color:#fff;font-size:11px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;padding:6px 16px;border-radius:999px}
+.price-note{text-align:center;margin-top:34px;font-size:13px;color:var(--muted)}
+
+/* compare */
+#komparasi{background:#fff}
+.table-scroll{overflow-x:auto;border-radius:var(--radius);box-shadow:var(--shadow);border:1px solid rgba(197,168,128,.3)}
+table{width:100%;border-collapse:collapse;min-width:560px;font-size:14px}
+th,td{padding:18px 20px;text-align:center}
+th:first-child,td:first-child{text-align:left}
+thead th{background:var(--cream);font-size:12px;letter-spacing:.1em;text-transform:uppercase;color:var(--muted)}
+thead th.us{background:rgba(232,195,150,.35);color:var(--dark)}
+thead th.us .script{font-size:30px;text-transform:none;letter-spacing:0;display:block;line-height:1}
+tbody tr{border-top:1px solid rgba(197,168,128,.2)}
+tbody tr:hover{background:#fcfaf6}
+td.us{background:rgba(232,195,150,.12);font-weight:600;color:var(--green)}
+td:first-child{font-weight:500}
+td.them{color:#8a9a82}
+.yes,.no{width:22px;height:22px;display:inline-block;vertical-align:middle}
+.no{color:#d49a8d}
+
+/* faq */
+#faq{background:var(--cream)}
+.faq-list{max-width:780px;margin:0 auto;display:grid;gap:14px}
+.faq-item{background:#fff;border-radius:var(--radius-sm);border:1px solid rgba(197,168,128,.3);overflow:hidden;transition:.25s}
+.faq-item.open{box-shadow:var(--shadow-sm);border-color:var(--gold)}
+.faq-q{width:100%;display:flex;justify-content:space-between;align-items:center;gap:16px;text-align:left;background:none;border:0;padding:20px 24px;font-weight:600;color:var(--dark);font-size:15px;min-height:60px}
+.faq-q svg{width:20px;height:20px;flex:none;transition:.3s;color:var(--gold)}
+.faq-item.open .faq-q svg{transform:rotate(180deg)}
+.faq-a{max-height:0;overflow:hidden;transition:max-height .35s ease}
+.faq-a p{padding:0 24px 22px;font-size:14px;color:var(--muted);font-weight:300}
+
+/* order */
+#pesan{background:linear-gradient(180deg,#fff,var(--cream))}
+.order-grid{display:grid;grid-template-columns:1.25fr .75fr;gap:32px;align-items:start}
+.form-card{background:#fff;border-radius:28px;padding:36px;border:1px solid rgba(197,168,128,.3);box-shadow:var(--shadow)}
+fieldset{border:0;padding:0;margin:0 0 30px}
+legend{font-size:12px;font-weight:700;letter-spacing:.18em;text-transform:uppercase;color:var(--green);padding:0;margin-bottom:16px;display:flex;align-items:center;gap:10px}
+legend span{width:26px;height:26px;border-radius:50%;background:var(--dark);color:#fff;display:grid;place-items:center;font-size:12px;letter-spacing:0}
+.fields{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.field{display:flex;flex-direction:column;gap:6px}
+.field.full{grid-column:1/-1}
+.field label{font-size:13px;font-weight:600;color:var(--dark)}
+.field label i{color:#c0564a;font-style:normal}
+.field label small{font-weight:400;color:var(--muted)}
+.field input,.field select,.field textarea{width:100%;font:inherit;font-size:15px;padding:13px 16px;min-height:48px;border-radius:12px;border:1.5px solid #e1d8c9;background:var(--cream);color:var(--ink);transition:.2s}
+.field textarea{resize:vertical;min-height:96px}
+.field input:focus,.field select:focus,.field textarea:focus{outline:none;border-color:var(--green);background:#fff;box-shadow:0 0 0 4px rgba(85,122,70,.14)}
+.field.invalid input,.field.invalid select,.field.invalid textarea{border-color:#c0564a;background:#fff7f5}
+.err{font-size:12px;color:#c0564a;display:none}
+.field.invalid .err{display:block}
+.pkg-opts{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+.pkg-opts input{position:absolute;opacity:0;pointer-events:none}
+.pkg-opts label{display:block;border:1.5px solid #e1d8c9;border-radius:var(--radius-sm);padding:14px;cursor:pointer;background:var(--cream);transition:.2s;min-height:76px}
+.pkg-opts label b{display:block;font-size:14px;color:var(--dark)}
+.pkg-opts label span{font-size:12px;color:var(--muted)}
+.pkg-opts input:checked+label{border-color:var(--green);background:#fff;box-shadow:0 0 0 4px rgba(85,122,70,.14)}
+.pkg-opts input:focus-visible+label{outline:3px solid var(--gold);outline-offset:2px}
+.checks{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.checks label{display:flex;align-items:center;gap:10px;font-size:14px;padding:12px 14px;border:1.5px solid #e1d8c9;border-radius:12px;cursor:pointer;background:var(--cream);min-height:48px}
+.checks input{width:18px;height:18px;accent-color:var(--green);flex:none}
+.checks label:has(input:checked){border-color:var(--green);background:#fff}
+.summary{background:var(--dark);color:#fff;border-radius:28px;padding:32px 28px;position:sticky;top:96px}
+.summary h3{font-family:'Great Vibes',cursive;font-weight:400;font-size:36px;color:var(--peach);line-height:1.1;margin-bottom:4px}
+.summary .sub{font-size:12px;color:#c4d3be;margin-bottom:20px}
+.summary dl{margin:0;display:grid;gap:14px;font-size:13.5px}
+.summary dt{font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--peach);font-weight:600}
+.summary dd{margin:2px 0 0;color:#fff;word-break:break-word}
+.summary dd.empty{color:#9bb192;font-style:italic}
+.summary hr{border:0;border-top:1px solid rgba(255,255,255,.15);margin:20px 0}
+.summary .tiny{font-size:12px;color:#c4d3be;margin-top:18px}
+.confirm{display:none;margin-top:26px;background:#eef5ea;border:1.5px solid var(--green);border-radius:var(--radius-sm);padding:22px}
+.confirm.show{display:block}
+.confirm h4{color:var(--dark);font-size:16px;margin-bottom:6px}
+.confirm p{font-size:13.5px;color:var(--muted)}
+.confirm .row{display:flex;gap:10px;flex-wrap:wrap;margin-top:16px}
+.confirm .btn{min-height:44px;font-size:13px;padding:8px 20px}
+.submit-help{font-size:12px;color:var(--muted);text-align:center;margin-top:12px}
+
+/* cta + contact */
+.cta-band{background:var(--dark);color:#fff;text-align:center;overflow:hidden}
+.cta-band::before,.cta-band::after{content:"";position:absolute;width:280px;height:280px;border-radius:50%;filter:blur(60px);opacity:.35}
+.cta-band::before{background:var(--green);top:-100px;left:-80px}
+.cta-band::after{background:var(--peach);bottom:-100px;right:-80px}
+.cta-band .wrap{position:relative;z-index:1}
+.cta-band h2{font-size:clamp(44px,7vw,68px);color:var(--peach);line-height:1.1}
+.cta-band p{max-width:560px;margin:16px auto 32px;color:#d0dcc9;font-weight:300}
+#kontak{background:#fff;padding:72px 0 30px}
+.foot-grid{display:grid;grid-template-columns:1.3fr 1fr 1fr 1.2fr;gap:36px;margin-bottom:44px}
+.foot-grid h4{font-size:14px;font-weight:700;color:var(--dark);margin-bottom:14px}
+.foot-grid li{margin-bottom:10px;font-size:14px;color:var(--muted)}
+.foot-grid a:hover{color:var(--green)}
+.foot-grid .about{font-size:14px;color:var(--muted);margin-top:10px;font-weight:300}
+.contact-line{display:flex;gap:10px;align-items:center}
+.contact-line svg{width:18px;height:18px;color:var(--green);flex:none}
+.copy-btn{background:none;border:1px solid var(--gold);color:var(--dark);border-radius:8px;font-size:11px;padding:3px 9px;margin-left:4px}
+.copy-btn:hover{background:var(--peach)}
+.copyright{border-top:1px solid rgba(197,168,128,.3);padding-top:24px;display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px;font-size:13px;color:#8a9a82}
+
+/* floating */
+#wa-float{position:fixed;right:18px;bottom:18px;z-index:60;display:flex;align-items:center;gap:10px;background:#25D366;color:#fff;border-radius:999px;padding:0 20px 0 16px;height:56px;font-weight:600;font-size:14px;box-shadow:0 10px 28px -8px rgba(37,211,102,.7);transition:.25s}
+#wa-float:hover{transform:translateY(-3px)}
+#wa-float svg{width:28px;height:28px}
+#top-btn{position:fixed;right:22px;bottom:88px;z-index:59;width:46px;height:46px;border-radius:50%;border:1px solid var(--gold);background:#fff;color:var(--dark);display:grid;place-items:center;box-shadow:var(--shadow-sm);opacity:0;pointer-events:none;transform:translateY(10px);transition:.3s}
+#top-btn.show{opacity:1;pointer-events:auto;transform:none}
+#top-btn svg{width:20px;height:20px}
+#toast{position:fixed;left:50%;bottom:90px;transform:translate(-50%,20px);background:var(--dark);color:#fff;padding:12px 22px;border-radius:999px;font-size:13px;z-index:80;opacity:0;pointer-events:none;transition:.3s;max-width:90vw;text-align:center}
+#toast.show{opacity:1;transform:translate(-50%,0)}
+
+/* reveal */
+.reveal{opacity:0;transform:translateY(24px);transition:opacity .7s ease,transform .7s ease}
+.reveal.in{opacity:1;transform:none}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.reveal{opacity:1;transform:none}html{scroll-behavior:auto}}
+
+/* responsive */
+@media (max-width:980px){
+  .nav-links{display:none}#menu-btn{display:grid;place-items:center}
+  .hero-grid,.demo-grid,.order-grid{grid-template-columns:1fr}
+  .hero-grid{gap:44px}.hero{text-align:center}
+  .hero p.lead{margin-inline:auto}.cta-row,.trust{justify-content:center}.brandline{justify-content:center}
+  .grid3,.price-grid{grid-template-columns:1fr 1fr}
+  .plan.pro{transform:none}.plan.pro:hover{transform:translateY(-4px)}
+  .summary{position:static}
+  .foot-grid{grid-template-columns:1fr 1fr}
+  .demo-text{text-align:center}.demo-list li{text-align:left}
+}
+@media (max-width:680px){
+  section{padding:64px 0}
+  #beranda{padding:116px 0 64px}
+  .grid3,.price-grid,.fields,.checks,.pkg-opts,.foot-grid{grid-template-columns:1fr}
+  .form-card{padding:24px 18px}
+  .hero-art{min-height:380px}
+  .chip.a{left:-6px}.chip.b{right:-6px}
+  .phone{transform:none}
+  #wa-float span{display:none}#wa-float{padding:0;width:56px;justify-content:center;right:14px;bottom:14px}
+  #top-btn{right:18px;bottom:80px}
+  .cta-row .btn{width:100%}
+  th,td{padding:14px 12px;font-size:13px}
+}
+</style>
+</head>
+<body>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <symbol id="i-check" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></symbol>
+    <symbol id="i-x" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" d="M6 18L18 6M6 6l12 12"/></symbol>
+    <symbol id="i-wa" viewBox="0 0 32 32"><path fill="currentColor" d="M16.04 3C9.4 3 4 8.4 4 15.04c0 2.12.56 4.2 1.62 6.03L4 28l7.12-1.87a12 12 0 0 0 4.92 1.05h.01C22.68 27.18 28 21.78 28 15.14 28 8.5 22.68 3 16.04 3zm0 22.1a9.95 9.95 0 0 1-5.07-1.39l-.36-.22-4.23 1.11 1.13-4.12-.24-.38a9.9 9.9 0 0 1-1.53-5.3c0-5.5 4.48-9.97 9.99-9.97 5.5 0 9.97 4.47 9.97 9.98 0 5.5-4.47 10.29-9.66 10.29zm5.47-7.46c-.3-.15-1.77-.87-2.04-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.94 1.17-.17.2-.35.22-.65.07-.3-.15-1.26-.46-2.4-1.48-.89-.79-1.49-1.77-1.66-2.07-.17-.3-.02-.46.13-.61.14-.13.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.02-.52-.07-.15-.67-1.62-.92-2.22-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.07-.8.37-.27.3-1.04 1.02-1.04 2.48s1.07 2.88 1.22 3.08c.15.2 2.1 3.2 5.08 4.49.71.3 1.26.49 1.7.63.71.23 1.36.2 1.87.12.57-.08 1.77-.72 2.02-1.42.25-.7.25-1.3.17-1.42-.07-.12-.27-.2-.57-.35z"/></symbol>
+    <symbol id="i-up" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" d="M5 15l7-7 7 7"/></symbol>
+    <symbol id="i-down" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" d="M6 9l6 6 6-6"/></symbol>
+    <symbol id="leaf" viewBox="0 0 200 200"><path d="M20 180 Q 70 120 110 50 T 150 10" stroke="#557A46" stroke-width="2.5" stroke-linecap="round" fill="none"/><path d="M80 100 Q 60 90 55 75 Q 85 80 80 100 Z" fill="#557A46" opacity=".8"/><path d="M120 70 Q 140 60 145 45 Q 115 50 120 70 Z" fill="#557A46" opacity=".8"/><g transform="translate(110 45) scale(.9)"><circle r="28" fill="#fff" stroke="#E5E9E5" stroke-width="1.5"/><circle r="23" fill="#FFFDF9" stroke="#EAEFF5" stroke-width="1.2"/><circle r="18" fill="#fff" stroke="#E8C396"/><circle r="12" fill="#FFF8F0" stroke="#E8C396"/><circle r="6" fill="#C5A880"/></g></symbol>
+  </defs>
+</svg>
+
+<header id="nav">
+  <div class="wrap nav-in">
+    <a href="#beranda" class="logo" aria-label="NYAWED beranda">Nyawed</a>
+    <nav class="nav-links" aria-label="Navigasi utama">
+      <a href="#beranda">Beranda</a>
+      <a href="#fitur">Fitur</a>
+      <a href="#demo">Demo Undangan</a>
+      <a href="#harga">Harga</a>
+      <a href="#faq">FAQ</a>
+      <a href="#kontak">Contact</a>
+      <a href="#pesan" class="btn btn-primary" data-order>Pesan Sekarang</a>
+    </nav>
+    <button id="menu-btn" aria-label="Buka menu" aria-expanded="false" aria-controls="mobile-menu">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path id="menu-path" d="M4 6h16M4 12h16M4 18h16"/></svg>
+    </button>
+  </div>
+  <div id="mobile-menu">
+    <a href="#beranda">Beranda</a>
+    <a href="#fitur">Fitur</a>
+    <a href="#demo">Demo Undangan</a>
+    <a href="#harga">Harga</a>
+    <a href="#faq">FAQ</a>
+    <a href="#kontak">Contact</a>
+    <a href="#pesan" class="btn btn-primary" data-order>Pesan Sekarang</a>
+  </div>
+</header>
+
+<main>
+<!-- HERO -->
+<section id="beranda" class="hero">
+  <div class="wrap hero-grid">
+    <div>
+      <span class="brandline">By Nyonya Wedding</span>
+      <h1>Undangan pernikahan digital yang <em>elegan</em>, praktis, dan penuh kenangan.</h1>
+      <p class="lead">Tinggalkan cara lama. NYAWED menghadirkan undangan, amplop QRIS, check-in, guestbook, dan momen hari-H dalam satu website bertema Golden Palm Heritage.</p>
+      <div class="cta-row">
+        <a href="#pesan" class="btn btn-primary" data-order>Buat Undangan</a>
+        <a href="invitation-demo.html" target="_blank" rel="noopener" class="btn btn-ghost">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M10 8.5l5 3.5-5 3.5z"/></svg>Lihat Demo</a>
+      </div>
+      <div class="trust">
+        <span><svg><use href="#i-check"/></svg>Pesan via WhatsApp</span>
+        <span><svg><use href="#i-check"/></svg>Tanpa kertas</span>
+        <span><svg><use href="#i-check"/></svg>Siap dibagikan</span>
+      </div>
+    </div>
+    <div class="reveal">
+      <div class="hero-card">
+        <div class="hero-art">
+          <svg class="leaf tl" viewBox="0 0 200 200" aria-hidden="true"><use href="#leaf"/></svg>
+          <svg class="leaf br" viewBox="0 0 200 200" aria-hidden="true"><use href="#leaf"/></svg>
+          <p class="small">The Wedding Of</p>
+          <h2 class="script names">Romeo &amp; Juliet</h2>
+          <p class="date">12 . 12 . 2026</p>
+        </div>
+        <div class="chip a"><svg width="16" height="16"><use href="#i-check"/></svg>RSVP &amp; Check-in</div>
+        <div class="chip b"><svg width="16" height="16"><use href="#i-check"/></svg>Amplop QRIS</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PROBLEM + SOLUTION -->
+<section id="solusi">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <span class="eyebrow">The Problem</span>
+      <h2>Mengapa Beralih ke Digital?</h2>
+      <div class="rule"></div>
+    </div>
+    <div class="grid3">
+      <article class="card problem reveal">
+        <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M19 20H5a2 2 0 01-2-2V6a2 2 0 012-2h10a2 2 0 012 2v1m2 13a2 2 0 01-2-2V7m2 13a2 2 0 002-2V9a2 2 0 00-2-2h-2m-4-3H9M7 16h6M7 8h6v4H7V8z"/></svg></div>
+        <h3>Undangan Kertas Sudah Usang</h3>
+        <p>Boros kertas, sulit didistribusikan, dan sering berakhir di tempat sampah setelah acara selesai.</p>
+      </article>
+      <article class="card problem reveal">
+        <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 6.25v13m0-13C10.83 5.48 9.25 5 7.5 5S4.17 5.48 3 6.25v13C4.17 18.48 5.75 18 7.5 18s3.33.48 4.5 1.25m0-13C13.17 5.48 14.75 5 16.5 5c1.75 0 3.33.48 4.5 1.25v13C19.83 18.48 18.25 18 16.5 18s-3.33.48-4.5 1.25"/></svg></div>
+        <h3>Buku Tamu Sering Kosong</h3>
+        <p>Tamu malas mengantri hanya untuk menulis nama dan ucapan di buku tamu fisik.</p>
+      </article>
+      <article class="card problem reveal">
+        <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5v2m0 4v2m0 4v2M5 5a2 2 0 00-2 2v3a2 2 0 110 4v3a2 2 0 002 2h14a2 2 0 002-2v-3a2 2 0 110-4V7a2 2 0 00-2-2H5z"/></svg></div>
+        <h3>Kartu Souvenir Sering Hilang</h3>
+        <p>Menimbulkan kerumitan saat pembagian souvenir karena jumlahnya kurang atau berlebih.</p>
+      </article>
+    </div>
+    <div class="solution-banner reveal">
+      <h3>NYAWED merangkum semuanya dalam <span>satu undangan digital</span> yang rapi, interaktif, dan mudah dibagikan.</h3>
+      <a href="#fitur" class="btn btn-peach">Lihat Fitur</a>
+    </div>
+  </div>
+</section>
+
+<!-- FEATURES -->
+<section id="fitur">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <span class="eyebrow">Our Solution</span>
+      <h2 class="script">Fitur Premium Nyawed</h2>
+      <div class="rule"></div>
+      <p>Semua yang Anda butuhkan untuk pernikahan modern, elegan, dan terintegrasi dalam satu undangan.</p>
+    </div>
+    <div class="grid3">
+      <article class="card reveal"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"/></svg></div>
+        <h3>Undangan Digital &amp; Kustomisasi</h3><p>Desain layout estetik, bukan sekadar template kaku. Sesuaikan dengan tema dan personalisasi pernikahan Anda.</p></article>
+      <article class="card reveal"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M12 8c-1.66 0-3 .9-3 2s1.34 2 3 2 3 .9 3 2-1.34 2-3 2m0-8c1.11 0 2.08.4 2.6 1M12 8V7m0 1v8m0 0v1m0-1c-1.11 0-2.08-.4-2.6-1M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/></svg></div>
+        <h3>Amplop Digital QRIS</h3><p>Terima hadiah pernikahan dengan mudah melalui QRIS dan nomor rekening langsung di undangan Anda.</p></article>
+      <article class="card reveal"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v1m6 11h2m-6 0h-2v4m0-11v3m0 0h.01M12 12h4.01M16 20h4M4 12h4m12 0h.01M5 8h2a1 1 0 001-1V5a1 1 0 00-1-1H5a1 1 0 00-1 1v2a1 1 0 001 1zm12 0h2a1 1 0 001-1V5a1 1 0 00-1-1h-2a1 1 0 00-1 1v2a1 1 0 001 1zM5 20h2a1 1 0 001-1v-2a1 1 0 00-1-1H5a1 1 0 00-1 1v2a1 1 0 001 1z"/></svg></div>
+        <h3>QR Check-in &amp; RSVP</h3><p>Tamu mengonfirmasi kehadiran dan membawa QR untuk check-in di lokasi, tanpa antrean buku tamu manual.</p></article>
+      <article class="card reveal"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5v2m0 4v2m0 4v2M5 5a2 2 0 00-2 2v3a2 2 0 110 4v3a2 2 0 002 2h14a2 2 0 002-2v-3a2 2 0 110-4V7a2 2 0 00-2-2H5z"/></svg></div>
+        <h3>Digital Souvenir Ticket</h3><p>Solusi cerdas menghindari souvenir kurang atau tersisa. Klaim souvenir dikaitkan dengan check-in tamu.</p></article>
+      <article class="card reveal"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9a2 2 0 012-2h.93a2 2 0 001.66-.89l.82-1.22A2 2 0 0110.07 4h3.86a2 2 0 011.66.89l.82 1.22A2 2 0 0018.07 7H19a2 2 0 012 2v9a2 2 0 01-2 2H5a2 2 0 01-2-2V9z"/><path d="M15 13a3 3 0 11-6 0 3 3 0 016 0z"/></svg></div>
+        <h3>Live Feed Hari-H</h3><p>Dilengkapi tautan album Google Drive agar tamu dapat mengunggah foto candid di hari pernikahan.</p></article>
+      <article class="card reveal"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M17 8h2a2 2 0 012 2v6a2 2 0 01-2 2h-2v4l-4-4H9a2 2 0 01-1.41-.59M7 14l4-4h4a2 2 0 002-2V6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2v4z"/></svg></div>
+        <h3>Digital Guestbook</h3><p>Tamu menuliskan ucapan dan doa hangat langsung dari smartphone mereka.</p></article>
+    </div>
+    <p class="feat-note reveal">Ingin tahu fitur mana yang masuk di tiap paket? <a href="#harga" style="color:var(--green);font-weight:600;text-decoration:underline">Bandingkan paket</a></p>
+  </div>
+</section>
+
+<!-- DEMO -->
+<section id="demo">
+  <div class="wrap demo-grid">
+    <div class="demo-text reveal">
+      <span class="eyebrow">Live Demo</span>
+      <h2 class="script" style="font-size:clamp(44px,6vw,60px);color:var(--dark);line-height:1.1">Rasakan Undangannya</h2>
+      <p style="color:var(--muted);margin-top:14px;font-weight:300">Buka contoh undangan Romeo &amp; Juliet langsung di ponsel atau desktop Anda. Coba cover pembuka, info acara, RSVP, amplop digital, galeri, dan ucapan.</p>
+      <ul class="demo-list">
+        <li><svg><use href="#i-check"/></svg>Cover pembuka dengan animasi elegan</li>
+        <li><svg><use href="#i-check"/></svg>Info acara &amp; tautan Google Maps</li>
+        <li><svg><use href="#i-check"/></svg>RSVP via WhatsApp, amplop QRIS, dan galeri foto</li>
+      </ul>
+      <a href="invitation-demo.html" target="_blank" rel="noopener" class="btn btn-primary">Lihat Undangan</a>
+    </div>
+    <div class="reveal">
+      <div class="phone">
+        <div class="screen">
+          <svg class="leafs" viewBox="0 0 200 200" aria-hidden="true"><use href="#leaf"/></svg>
+          <div class="panel">
+            <p class="t1">The Wedding Of</p>
+            <p class="script t2">Romeo &amp; Juliet</p>
+            <p class="t3">Sabtu, 12 Desember 2026</p>
+            <p class="t4">Kepada Yth.</p>
+            <p class="t5">Tamu Undangan</p>
+            <a href="invitation-demo.html" target="_blank" rel="noopener" class="fake">Terima &amp; Buka Undangan</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PRICING -->
+<section id="harga">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <span class="eyebrow">Paket Investasi</span>
+      <h2 class="script">Pilih Paket Pernikahan Anda</h2>
+      <div class="rule"></div>
+      <p>Harga transparan tanpa biaya tersembunyi. Investasi terbaik untuk momen tak terlupakan.</p>
+    </div>
+    <div class="price-grid">
+      <article class="plan reveal">
+        <h3>Classic</h3>
+        <p class="desc">Cocok untuk acara intimate atau skala kecil.</p>
+        <p class="price">Rp 199k</p>
+        <ul>
+          <li><svg><use href="#i-check"/></svg>Template Premium Bebas Pilih</li>
+          <li><svg><use href="#i-check"/></svg>Nama Tamu Unlimited</li>
+          <li><svg><use href="#i-check"/></svg>Galeri Foto (Max 10)</li>
+          <li><svg><use href="#i-check"/></svg>Musik Latar</li>
+          <li><svg><use href="#i-check"/></svg>Amplop Digital Biasa</li>
+        </ul>
+        <a href="#pesan" class="btn btn-ghost btn-block" data-package="Classic">Pilih Classic</a>
+      </article>
+
+      <article class="plan pro reveal">
+        <span class="badge">Terpopuler</span>
+        <h3>Nyawed Pro</h3>
+        <p class="desc">Fitur lengkap untuk pengalaman tamu yang interaktif.</p>
+        <p class="price">Rp 349k</p>
+        <ul>
+          <li><svg><use href="#i-check"/></svg>Semua Fitur Classic</li>
+          <li><svg><use href="#i-check"/></svg><b>Integrasi Amplop QRIS</b></li>
+          <li><svg><use href="#i-check"/></svg><b>QR Code Check-in System</b></li>
+          <li><svg><use href="#i-check"/></svg><b>Live Feed Hari-H</b></li>
+          <li><svg><use href="#i-check"/></svg>Digital Guestbook</li>
+        </ul>
+        <a href="#pesan" class="btn btn-peach btn-block" data-package="Nyawed Pro">Pilih Nyawed Pro</a>
+      </article>
+
+      <article class="plan reveal">
+        <h3>Heritage</h3>
+        <p class="desc">Kustomisasi total sesuai impian dari nol (Full Custom).</p>
+        <p class="price small">Hubungi Kami</p>
+        <ul>
+          <li><svg><use href="#i-check"/></svg>Desain Layout Eksklusif (1 of 1)</li>
+          <li><svg><use href="#i-check"/></svg>Ilustrasi Custom/Water Color</li>
+          <li><svg><use href="#i-check"/></svg>Dedicated Support Hari-H</li>
+          <li><svg><use href="#i-check"/></svg>Semua Fitur Nyawed Pro</li>
+        </ul>
+        <a href="#pesan" class="btn btn-ghost btn-block" style="border-color:var(--dark)" data-package="Heritage">Konsultasi Gratis</a>
+      </article>
+    </div>
+    <p class="price-note">Rincian pembayaran dan jadwal pengerjaan dikonfirmasi langsung oleh admin NYAWED via WhatsApp.</p>
+  </div>
+</section>
+
+<!-- WHY -->
+<section id="komparasi">
+  <div class="wrap" style="max-width:960px">
+    <div class="sec-head reveal">
+      <span class="eyebrow">Kenapa Nyawed?</span>
+      <h2>Lebih dari Sekadar Undangan</h2>
+      <div class="rule"></div>
+    </div>
+    <div class="table-scroll reveal" tabindex="0" role="region" aria-label="Tabel perbandingan fitur">
+      <table>
+        <thead><tr><th>Fitur Utama</th><th>Platform Lain</th><th class="us"><span class="script">Nyawed</span></th></tr></thead>
+        <tbody>
+          <tr><td>Kustomisasi Desain &amp; Tema</td><td class="them">Terbatas Template</td><td class="us">Full Custom Layout &amp; Aesthetic</td></tr>
+          <tr><td>Metode Amplop Digital</td><td class="them">Transfer Bank Biasa</td><td class="us">Integrasi QRIS Langsung</td></tr>
+          <tr><td>QR Code Check-in RSVP</td><td class="them"><svg class="yes" aria-label="Ada"><use href="#i-check"/></svg></td><td class="us"><svg class="yes" aria-label="Ada"><use href="#i-check"/></svg></td></tr>
+          <tr><td>Digital Souvenir Ticket</td><td class="them no"><svg class="no" aria-label="Tidak ada"><use href="#i-x"/></svg></td><td class="us"><svg class="yes" aria-label="Ada"><use href="#i-check"/></svg></td></tr>
+          <tr><td>Live Feed Hari-H</td><td class="them no"><svg class="no" aria-label="Tidak ada"><use href="#i-x"/></svg></td><td class="us">Link Album Foto Tamu</td></tr>
+          <tr><td>Digital Guestbook Interaktif</td><td class="them no"><svg class="no" aria-label="Tidak ada"><use href="#i-x"/></svg></td><td class="us">Ucapan &amp; Foto Momen</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</section>
+
+<!-- FAQ -->
+<section id="faq">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <span class="eyebrow">FAQ</span>
+      <h2>Pertanyaan yang Sering Diajukan</h2>
+      <div class="rule"></div>
+    </div>
+    <div class="faq-list">
+      <div class="faq-item reveal">
+        <button class="faq-q" aria-expanded="false" aria-controls="fa1" id="fq1">Bagaimana cara memesan?<svg><use href="#i-down"/></svg></button>
+        <div class="faq-a" id="fa1" role="region" aria-labelledby="fq1"><p>Pilih paket, isi formulir pemesanan di website ini, lalu tekan tombol kirim. WhatsApp akan terbuka dengan pesan pemesanan yang sudah terisi. Anda cukup menekan Kirim, lalu admin kami melanjutkan konsultasi dan pembayaran secara manual.</p></div>
+      </div>
+      <div class="faq-item reveal">
+        <button class="faq-q" aria-expanded="false" aria-controls="fa2" id="fq2">Apakah data pemesanan saya tersimpan di website?<svg><use href="#i-down"/></svg></button>
+        <div class="faq-a" id="fa2" role="region" aria-labelledby="fq2"><p>Tidak. Website ini tidak memakai server atau database. Data formulir hanya dipakai untuk menyusun pesan WhatsApp di perangkat Anda. Pesanan baru dianggap masuk setelah Anda mengirim pesan tersebut ke admin.</p></div>
+      </div>
+      <div class="faq-item reveal">
+        <button class="faq-q" aria-expanded="false" aria-controls="fa3" id="fq3">Apakah ada revisi?<svg><use href="#i-down"/></svg></button>
+        <div class="faq-a" id="fa3" role="region" aria-labelledby="fq3"><p>Revisi data seperti nama, waktu, dan lokasi dibahas bersama admin saat konsultasi. Batas dan ketentuan revisi untuk tiap paket dikonfirmasi lewat WhatsApp sebelum pengerjaan dimulai.</p></div>
+      </div>
+      <div class="faq-item reveal">
+        <button class="faq-q" aria-expanded="false" aria-controls="fa4" id="fq4">Bagaimana undangan dikirim ke tamu?<svg><use href="#i-down"/></svg></button>
+        <div class="faq-a" id="fa4" role="region" aria-labelledby="fq4"><p>Undangan berupa tautan website yang dapat dibagikan lewat WhatsApp, media sosial, atau pesan lain. Nama tamu dapat dipersonalisasi pada tautan. Jadwal penyelesaian disepakati dengan admin saat pemesanan.</p></div>
+      </div>
+      <div class="faq-item reveal">
+        <button class="faq-q" aria-expanded="false" aria-controls="fa5" id="fq5">Seberapa jauh desain bisa disesuaikan?<svg><use href="#i-down"/></svg></button>
+        <div class="faq-a" id="fa5" role="region" aria-labelledby="fq5"><p>Classic dan Nyawed Pro memakai template premium yang bisa Anda pilih. Paket Heritage dirancang dari nol sesuai konsep Anda, termasuk ilustrasi custom. Ceritakan keinginan Anda di kolom catatan atau saat konsultasi.</p></div>
+      </div>
+      <div class="faq-item reveal">
+        <button class="faq-q" aria-expanded="false" aria-controls="fa6" id="fq6">Berapa biaya paket Heritage?<svg><use href="#i-down"/></svg></button>
+        <div class="faq-a" id="fa6" role="region" aria-labelledby="fq6"><p>Harga Heritage disesuaikan dengan kebutuhan desain Anda, sehingga dibahas langsung dengan admin melalui konsultasi gratis via WhatsApp.</p></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ORDER -->
+<section id="pesan">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <span class="eyebrow">Form Pemesanan</span>
+      <h2 class="script">Mulai Pesan Undangan Anda</h2>
+      <div class="rule"></div>
+      <p>Isi detail di bawah. Pesanan dilanjutkan lewat WhatsApp: Anda cukup menekan Kirim di sana.</p>
+    </div>
+
+    <div class="order-grid">
+      <form id="order-form" class="form-card reveal" novalidate>
+        <fieldset>
+          <legend><span>1</span>Data Pemesan</legend>
+          <div class="fields">
+            <div class="field full">
+              <label for="f-name">Nama Lengkap <i>*</i></label>
+              <input id="f-name" name="name" type="text" autocomplete="name" placeholder="Nama Anda" required>
+              <span class="err">Nama lengkap wajib diisi.</span>
+            </div>
+            <div class="field">
+              <label for="f-wa">Nomor WhatsApp <i>*</i></label>
+              <input id="f-wa" name="wa" type="tel" inputmode="tel" autocomplete="tel" placeholder="08xx xxxx xxxx" required>
+              <span class="err">Masukkan nomor WhatsApp valid (9–14 digit).</span>
+            </div>
+            <div class="field">
+              <label for="f-email">Email <small>(opsional)</small></label>
+              <input id="f-email" name="email" type="email" autocomplete="email" placeholder="nama@email.com">
+              <span class="err">Format email tidak valid.</span>
+            </div>
+          </div>
+        </fieldset>
+
+        <fieldset>
+          <legend><span>2</span>Informasi Pernikahan</legend>
+          <div class="fields">
+            <div class="field">
+              <label for="f-groom">Nama Mempelai Pria <i>*</i></label>
+              <input id="f-groom" name="groom" type="text" placeholder="Nama mempelai pria" required>
+              <span class="err">Nama mempelai pria wajib diisi.</span>
+            </div>
+            <div class="field">
+              <label for="f-bride">Nama Mempelai Wanita <i>*</i></label>
+              <input id="f-bride" name="bride" type="text" placeholder="Nama mempelai wanita" required>
+              <span class="err">Nama mempelai wanita wajib diisi.</span>
+            </div>
+            <div class="field">
+              <label for="f-date">Tanggal Pernikahan <i>*</i></label>
+              <input id="f-date" name="date" type="date" required>
+              <span class="err">Pilih tanggal pernikahan yang valid.</span>
+            </div>
+            <div class="field">
+              <label for="f-theme">Tema Undangan <i>*</i></label>
+              <select id="f-theme" name="theme" required>
+                <option value="">Pilih tema</option>
+                <option>Golden Palm Heritage (hijau &amp; emas)</option>
+                <option>Cream &amp; Peach Romantis</option>
+                <option>Floral Putih Minimalis</option>
+                <option>Custom / diskusikan dengan admin</option>
+              </select>
+              <span class="err">Pilih tema undangan.</span>
+            </div>
+            <div class="field full">
+              <label for="f-loc">Lokasi Acara <i>*</i></label>
+              <input id="f-loc" name="loc" type="text" placeholder="Nama gedung / kota" required>
+              <span class="err">Lokasi acara wajib diisi.</span>
+            </div>
+          </div>
+        </fieldset>
+
+        <fieldset>
+          <legend><span>3</span>Paket &amp; Tambahan</legend>
+          <div class="field full" id="pkg-field" style="margin-bottom:18px">
+            <label id="pkg-label">Paket Pilihan <i>*</i></label>
+            <div class="pkg-opts" role="radiogroup" aria-labelledby="pkg-label">
+              <div><input type="radio" name="pkg" id="p-classic" value="Classic"><label for="p-classic"><b>Classic</b><span>Rp 199k</span></label></div>
+              <div><input type="radio" name="pkg" id="p-pro" value="Nyawed Pro" checked><label for="p-pro"><b>Nyawed Pro</b><span>Rp 349k · Terpopuler</span></label></div>
+              <div><input type="radio" name="pkg" id="p-heritage" value="Heritage"><label for="p-heritage"><b>Heritage</b><span>Hubungi kami</span></label></div>
+            </div>
+            <span class="err">Pilih salah satu paket.</span>
+          </div>
+          <div class="field full" style="margin-bottom:18px">
+            <label>Fitur Tambahan <small>(opsional, harga dikonfirmasi admin)</small></label>
+            <div class="checks">
+              <label><input type="checkbox" name="addon" value="Amplop Digital QRIS"> Amplop Digital QRIS</label>
+              <label><input type="checkbox" name="addon" value="QR Check-in & RSVP"> QR Check-in &amp; RSVP</label>
+              <label><input type="checkbox" name="addon" value="Digital Souvenir Ticket"> Digital Souvenir Ticket</label>
+              <label><input type="checkbox" name="addon" value="Live Feed Hari-H"> Live Feed Hari-H</label>
+              <label><input type="checkbox" name="addon" value="Digital Guestbook"> Digital Guestbook</label>
+              <label><input type="checkbox" name="addon" value="Musik Latar"> Musik Latar</label>
+            </div>
+          </div>
+          <div class="field full">
+            <label for="f-note">Catatan / Permintaan Khusus <small>(opsional)</small></label>
+            <textarea id="f-note" name="note" placeholder="Contoh: warna dominan, referensi desain, urutan acara…"></textarea>
+          </div>
+        </fieldset>
+
+        <button type="submit" class="btn btn-wa btn-block" style="min-height:56px;font-size:15px">
+          <svg viewBox="0 0 32 32"><use href="#i-wa"/></svg>Lanjutkan Pesanan via WhatsApp
+        </button>
+        <p class="submit-help">WhatsApp terbuka dengan pesan terisi. Pesanan baru masuk setelah Anda menekan Kirim di WhatsApp.</p>
+
+        <div class="confirm" id="confirm" role="status" aria-live="polite" tabindex="-1">
+          <h4>Pesan pemesanan sudah disiapkan</h4>
+          <p>WhatsApp dibuka di tab baru dengan pesan terisi. <b>Tekan Kirim di WhatsApp</b> agar admin NYAWED menerima pesanan Anda. Belum ada pesanan atau pembayaran yang tercatat sampai pesan itu terkirim.</p>
+          <div class="row">
+            <a id="wa-retry" class="btn btn-wa" href="#" target="_blank" rel="noopener">Buka WhatsApp lagi</a>
+            <button type="button" id="copy-msg" class="btn btn-ghost">Salin Pesan</button>
+          </div>
+        </div>
+      </form>
+
+      <aside class="summary reveal" aria-label="Ringkasan pesanan">
+        <h3>Ringkasan Pesanan</h3>
+        <p class="sub">Diperbarui otomatis saat Anda mengisi formulir.</p>
+        <dl id="summary"></dl>
+        <p class="tiny">Ringkasan ini hanya tampilan di perangkat Anda dan belum dikirim ke mana pun.</p>
+      </aside>
+    </div>
+  </div>
+</section>
+
+<!-- CTA BAND -->
+<section class="cta-band">
+  <div class="wrap">
+    <h2 class="script">Siap Memulai Perjalanan Indahmu?</h2>
+    <p>Tinggalkan kerumitan fisik, beralihlah ke ekosistem pernikahan digital NYAWED yang elegan dan tak terlupakan.</p>
+    <div class="cta-row" style="justify-content:center;margin-top:0">
+      <a href="#pesan" class="btn btn-peach" data-order>Pesan Sekarang</a>
+      <a href="#" class="btn btn-wa" data-wa-chat>Konsultasi via WhatsApp</a>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer id="kontak">
+  <div class="wrap">
+    <div class="foot-grid">
+      <div>
+        <a href="#beranda" class="logo">Nyawed</a>
+        <p class="about">Platform undangan pernikahan digital premium yang terinspirasi keanggunan nusantara dan modernitas. By Nyonya Wedding.</p>
+      </div>
+      <div>
+        <h4>Layanan</h4>
+        <ul>
+          <li><a href="#fitur">Undangan Digital</a></li>
+          <li><a href="#fitur">Check-in &amp; RSVP</a></li>
+          <li><a href="#harga">Custom Desain</a></li>
+          <li><a href="#fitur">Buku Tamu Digital</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Jelajahi</h4>
+        <ul>
+          <li><a href="invitation-demo.html" target="_blank" rel="noopener">Demo Undangan</a></li>
+          <li><a href="#harga">Harga</a></li>
+          <li><a href="#komparasi">Mengapa Nyawed</a></li>
+          <li><a href="#faq">FAQ</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Hubungi Kami</h4>
+        <ul>
+          <li class="contact-line"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"/></svg><a href="mailto:hello@nyawed.co">hello@nyawed.co</a><button class="copy-btn" data-copy="hello@nyawed.co" type="button">Salin</button></li>
+          <li class="contact-line"><svg viewBox="0 0 32 32"><use href="#i-wa"/></svg><a href="#" data-wa-chat>+62 812 1684 0619</a><button class="copy-btn" data-copy="+62 812 1684 0619" type="button">Salin</button></li>
+        </ul>
+        <a href="#" class="btn btn-wa" style="margin-top:6px;min-height:46px" data-wa-chat><svg viewBox="0 0 32 32"><use href="#i-wa"/></svg>Chat WhatsApp</a>
+      </div>
+    </div>
+    <div class="copyright">
+      <p>&copy; 2026 NYAWED. Hak Cipta Dilindungi.</p>
+      <p>Dibuat dengan 🤍 untuk momen spesialmu.</p>
+    </div>
+  </div>
+</footer>
+
+<a id="wa-float" href="#" data-wa-chat aria-label="Chat WhatsApp NYAWED"><svg viewBox="0 0 32 32"><use href="#i-wa"/></svg><span>Konsultasi via WhatsApp</span></a>
+<button id="top-btn" aria-label="Kembali ke atas"><svg viewBox="0 0 24 24"><use href="#i-up"/></svg></button>
+<div id="toast" role="status" aria-live="polite"></div>
+
+<script>
+(() => {
+  'use strict';
+  const WA_NUMBER = '6281216840619';           // +62 812 1684 0619 dinormalisasi
+  const $ = (s, r = document) => r.querySelector(s);
+  const $$ = (s, r = document) => [...r.querySelectorAll(s)];
+  const waLink = (text) => `https://wa.me/${WA_NUMBER}` + (text ? `?text=${encodeURIComponent(text)}` : '');
+
+  /* toast */
+  const toastEl = $('#toast'); let toastT;
+  const toast = (msg) => { toastEl.textContent = msg; toastEl.classList.add('show'); clearTimeout(toastT); toastT = setTimeout(() => toastEl.classList.remove('show'), 2600); };
+
+  /* mobile nav */
+  const menu = $('#mobile-menu'), menuBtn = $('#menu-btn'), menuPath = $('#menu-path');
+  const setMenu = (open) => {
+    menu.classList.toggle('open', open);
+    menuBtn.setAttribute('aria-expanded', open);
+    menuPath.setAttribute('d', open ? 'M6 18L18 6M6 6l12 12' : 'M4 6h16M4 12h16M4 18h16');
+  };
+  menuBtn.addEventListener('click', () => setMenu(!menu.classList.contains('open')));
+  $$('#mobile-menu a').forEach(a => a.addEventListener('click', () => setMenu(false)));
+  document.addEventListener('keydown', e => { if (e.key === 'Escape') setMenu(false); });
+
+  /* scroll: navbar state, back-to-top, active link */
+  const nav = $('#nav'), topBtn = $('#top-btn');
+  const onScroll = () => {
+    nav.classList.toggle('scrolled', scrollY > 20);
+    topBtn.classList.toggle('show', scrollY > 600);
+  };
+  addEventListener('scroll', onScroll, { passive: true }); onScroll();
+  topBtn.addEventListener('click', () => scrollTo({ top: 0, behavior: 'smooth' }));
+
+  const links = $$('.nav-links a:not(.btn)');
+  if ('IntersectionObserver' in window) {
+    const spy = new IntersectionObserver(es => es.forEach(e => {
+      if (e.isIntersecting) links.forEach(l => l.classList.toggle('active', l.getAttribute('href') === '#' + e.target.id));
+    }), { rootMargin: '-45% 0px -50% 0px' });
+    ['beranda', 'fitur', 'demo', 'harga', 'faq', 'kontak'].forEach(id => { const el = document.getElementById(id); el && spy.observe(el); });
+    const rv = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); rv.unobserve(e.target); } }), { threshold: .12 });
+    $$('.reveal').forEach(el => rv.observe(el));
+  } else $$('.reveal').forEach(el => el.classList.add('in'));
+
+  /* FAQ accordion */
+  $$('.faq-item').forEach(item => {
+    const btn = $('.faq-q', item), panel = $('.faq-a', item);
+    btn.addEventListener('click', () => {
+      const open = !item.classList.contains('open');
+      $$('.faq-item.open').forEach(o => { o.classList.remove('open'); $('.faq-q', o).setAttribute('aria-expanded', 'false'); $('.faq-a', o).style.maxHeight = null; });
+      if (open) { item.classList.add('open'); btn.setAttribute('aria-expanded', 'true'); panel.style.maxHeight = panel.scrollHeight + 'px'; }
+    });
+  });
+
+  /* WhatsApp generic chat links */
+  const greet = 'Halo NYAWED! Saya ingin konsultasi mengenai undangan pernikahan digital.';
+  $$('[data-wa-chat]').forEach(a => { a.href = waLink(greet); a.target = '_blank'; a.rel = 'noopener'; });
+
+  /* copy to clipboard */
+  const copyText = async (text) => {
+    try { await navigator.clipboard.writeText(text); }
+    catch { const t = document.createElement('textarea'); t.value = text; t.style.position = 'fixed'; t.style.opacity = '0'; document.body.appendChild(t); t.select(); try { document.execCommand('copy'); } finally { t.remove(); } }
+    toast('Tersalin ke clipboard');
+  };
+  $$('[data-copy]').forEach(b => b.addEventListener('click', () => copyText(b.dataset.copy)));
+
+  /* ---------- ORDER FORM ---------- */
+  const form = $('#order-form'), summary = $('#summary'), confirmBox = $('#confirm');
+  const val = (n) => (form.elements[n].value || '').trim();
+  const addons = () => $$('input[name="addon"]:checked', form).map(i => i.value);
+  const fmtDate = (v) => v ? new Date(v + 'T00:00:00').toLocaleDateString('id-ID', { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' }) : '';
+  const normWA = (v) => { let d = v.replace(/[^\d+]/g, ''); if (d.startsWith('+')) d = d.slice(1); if (d.startsWith('0')) d = '62' + d.slice(1); return d; };
+  const pkgNow = () => ($('input[name="pkg"]:checked', form) || {}).value || '';
+
+  const price = { 'Classic': 'Rp 199k', 'Nyawed Pro': 'Rp 349k', 'Heritage': 'Hubungi Kami' };
+
+  const minDate = new Date(); minDate.setHours(0, 0, 0, 0);
+  const iso = (d) => new Date(d - d.getTimezoneOffset() * 6e4).toISOString().slice(0, 10);
+  form.elements.date.min = iso(minDate);
+
+  const row = (label, value) => `<div><dt>${label}</dt><dd class="${value ? '' : 'empty'}">${value ? esc(value) : 'Belum diisi'}</dd></div>`;
+  const esc = (s) => s.replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+
+  const renderSummary = () => {
+    const p = pkgNow(), a = addons();
+    summary.innerHTML =
+      row('Paket', p ? `${p} (${price[p]})` : '') +
+      row('Fitur Tambahan', a.length ? a.join(', ') : '') .replace('Belum diisi', 'Tidak ada') +
+      '<hr style="border:0;border-top:1px solid rgba(255,255,255,.15);margin:2px 0">' +
+      row('Pemesan', [val('name'), val('wa')].filter(Boolean).join(' · ') + (val('email') ? ' · ' + val('email') : '')) +
+      row('Mempelai', val('groom') || val('bride') ? `${val('groom') || '…'} & ${val('bride') || '…'}` : '') +
+      row('Tanggal', fmtDate(val('date'))) +
+      row('Lokasi', val('loc')) +
+      row('Tema', val('theme')) +
+      row('Catatan', val('note')).replace('Belum diisi', 'Tidak ada');
+  };
+  form.addEventListener('input', renderSummary);
+  form.addEventListener('change', renderSummary);
+  renderSummary();
+
+  const setErr = (name, bad) => {
+    const field = (form.elements[name].closest ? form.elements[name] : form.elements[name][0]).closest('.field');
+    field.classList.toggle('invalid', bad);
+    return bad;
+  };
+  const validate = () => {
+    const bad = [];
+    const check = (name, cond) => { if (setErr(name, !cond)) bad.push(name); };
+    check('name', val('name').length >= 2);
+    const waDigits = normWA(val('wa'));
+    check('wa', /^\d{9,14}$/.test(waDigits));
+    check('email', !val('email') || /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(val('email')));
+    check('groom', val('groom').length >= 2);
+    check('bride', val('bride').length >= 2);
+    check('date', !!val('date') && new Date(val('date') + 'T00:00:00') >= minDate);
+    check('theme', !!val('theme'));
+    check('loc', val('loc').length >= 2);
+    check('pkg', !!pkgNow());
+    return bad;
+  };
+  form.addEventListener('input', e => { const f = e.target.closest('.field'); if (f) f.classList.remove('invalid'); });
+
+  const buildMessage = () => {
+    const a = addons();
+    return [
+      'Halo NYAWED! Saya ingin memesan undangan digital.', '',
+      'DETAIL PEMESANAN', '',
+      `Nama: ${val('name')}`,
+      `Nomor WhatsApp: ${normWA(val('wa'))}`,
+      `Email: ${val('email') || '-'}`, '',
+      'INFORMASI PERNIKAHAN', '',
+      `Nama Mempelai Pria: ${val('groom')}`,
+      `Nama Mempelai Wanita: ${val('bride')}`,
+      `Tanggal Pernikahan: ${fmtDate(val('date'))}`,
+      `Lokasi Acara: ${val('loc')}`,
+      `Tema Undangan: ${val('theme')}`, '',
+      'PAKET', '',
+      `Paket: ${pkgNow()} (${price[pkgNow()]})`,
+      `Fitur Tambahan: ${a.length ? a.join(', ') : '-'}`,
+      `Catatan: ${val('note') || '-'}`, '',
+      'Mohon informasi lebih lanjut mengenai proses pemesanan dan pembayaran. Terima kasih!'
+    ].join('\n');
+  };
+
+  let lastMsg = '';
+  form.addEventListener('submit', (e) => {
+    e.preventDefault();
+    const bad = validate();
+    if (bad.length) {
+      const first = form.elements[bad[0]];
+      (first.focus ? first : first[0]).focus({ preventScroll: true });
+      (first.closest ? first : first[0]).closest('.field').scrollIntoView({ behavior: 'smooth', block: 'center' });
+      toast('Lengkapi kolom yang ditandai terlebih dahulu');
+      return;
+    }
+    lastMsg = buildMessage();
+    const url = waLink(lastMsg);
+    $('#wa-retry').href = url;
+    confirmBox.classList.add('show');
+    confirmBox.scrollIntoView({ behavior: 'smooth', block: 'center' });
+    const w = window.open(url, '_blank', 'noopener');
+    if (!w) toast('Pop-up diblokir. Tekan "Buka WhatsApp lagi".');
+  });
+  $('#copy-msg').addEventListener('click', () => lastMsg && copyText(lastMsg));
+
+  /* CTA: select package + scroll to form */
+  const goOrder = (pkg) => {
+    if (pkg) { const r = $(`input[name="pkg"][value="${pkg}"]`, form); if (r) { r.checked = true; $('#pkg-field').classList.remove('invalid'); renderSummary(); } }
+    setMenu(false);
+    $('#pesan').scrollIntoView({ behavior: 'smooth' });
+    if (pkg) toast(`Paket ${pkg} dipilih`);
+    setTimeout(() => form.elements.name.focus({ preventScroll: true }), 700);
+  };
+  $$('[data-package]').forEach(b => b.addEventListener('click', e => { e.preventDefault(); goOrder(b.dataset.package); }));
+  $$('[data-order]').forEach(b => b.addEventListener('click', e => { e.preventDefault(); goOrder(); }));
+})();
+</script>
+</body>
+</html>
